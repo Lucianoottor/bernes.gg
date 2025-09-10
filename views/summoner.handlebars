@@ -1,0 +1,67 @@
+<div class="w-full max-w-4xl bg-[#6A2E8D] bg-opacity-90 p-10 rounded-3xl shadow-2xl text-white">
+    <div class="flex items-center space-x-6 mb-8">
+        <img class="w-24 h-24 rounded-full border-4 border-[#A9FF00]" src="https://ddragon.leagueoflegends.com/cdn/{{ddragon}}/img/profileicon/{{summoner.profileIconId}}.png" alt="Profile Icon">
+        <div>
+            <h2 class="text-4xl font-bold">{{summoner.gameName}}</h2><h3 class="text-4xl font-bold text-gray-400 italic">#{{summoner.tagLine}}</h3>
+            <p class="text-xl text-[#A9FF00]">Level: {{summoner.summonerLevel}}</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+        {{#each summoner.rankedInfo}}
+        <div class="bg-[#381E48] p-4 rounded-xl shadow-lg flex items-center space-x-4">
+            <div class="w-32 h-32 flex items-center justify-center">
+                <img src="https://opgg-static.akamaized.net/images/medals_new/{{toLowerCase this.tier}}.png" alt="{{this.tier}} Emblem" class="w-full h-full object-contain">
+            </div>
+            <div>
+                <p class="text-sm font-semibold text-gray-400">{{this.queueType}}</p>
+                <p class="text-xl font-bold">{{this.tier}} {{this.rank}}</p>
+                <p class="text-lg">{{this.leaguePoints}} LP</p>
+                <p class="text-sm text-gray-400">Wins: {{this.wins}} | Losses: {{this.losses}}</p>
+                <p class="text-sm text-gray-400">Winrate: {{this.winRate}}%</p>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+    
+    <h3 class="text-3xl font-bold border-b-2 border-[#A048C6] pb-4 mb-6">Match History</h3>
+    <div id="match-history-container">
+        <p>Loading match history...</p>
+    </div>
+
+    <a href="/" class="mt-8 inline-block px-6 py-3 bg-[#A9FF00] hover:bg-[#85CC00] text-gray-900 font-bold rounded-lg transition-colors duration-200">
+        Go Back to Home
+    </a>
+</div>
+
+<script>
+    function toggleDetails(clickedElement) {
+        const matchCard = clickedElement.closest('.match-card-container');
+        if (!matchCard) return; 
+        const details = matchCard.querySelector('.match-details');
+        const icon = matchCard.querySelector('[data-toggle-icon]');
+        if (details) {
+            details.classList.toggle('hidden');
+        }
+        if (icon) {
+            icon.classList.toggle('rotate-180');
+        }
+    }
+    async function loadMatchHistory() {
+        const puuid = `{{summoner.puuid}}`;
+        const container = document.getElementById('match-history-container');
+        try {
+            const response = await fetch(`/api/summoner/${puuid}/matches`);
+            if (!response.ok) {
+                throw new Error('Failed to fetch match data');
+            }
+            const html = await response.text();
+            container.innerHTML = html;
+        } catch (error) {
+            console.error('Error loading matches:', error);
+            container.innerHTML = '<p class="text-red-400">An error occurred while loading match history.</p>';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadMatchHistory);
+</script>
