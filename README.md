@@ -5,8 +5,10 @@
 Bernes.gg is a dynamic web application designed for League of Legends players. It allows users to search for summoner profiles by their Riot ID and view detailed statistics, ranked information, and recent match history. The application integrates directly with the official Riot Games API to fetch and display up-to-date player data.
 
 ## Live Demo
+<p>align="center"
+    ![Alt Text](https://github.com/Lucianoottor/bernes.gg/blob/main/assetsBernes/demoBernes.gif)
+</p>
 
-![Alt Text](https://github.com/Lucianoottor/bernes.gg/blob/main/assetsBernes/demoBernes.gif)
 
 ## Key Features
 
