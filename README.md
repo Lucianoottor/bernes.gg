@@ -1,5 +1,10 @@
 # Bernes.gg - League of Legends Stats Tracker
 
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![Handlebars.js](https://img.shields.io/badge/Handlebars.js-FF7F00?style=for-the-badge&logo=handlebarsdotjs&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+
 ## Description
 
 Bernes.gg is a dynamic web application designed for League of Legends players. It allows users to search for summoner profiles by their Riot ID and view detailed statistics, ranked information, and recent match history. The application integrates directly with the official Riot Games API to fetch and display up-to-date player data.
