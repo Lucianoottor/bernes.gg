@@ -6,7 +6,7 @@ Bernes.gg is a dynamic web application designed for League of Legends players. I
 
 ## Live Demo
 
-*[Link to the live application will be available here.]*
+![Alt Text](https://github.com/Lucianoottor/bernes.gg/blob/main/assetsBernes/demoBernes.gif)
 
 ## Key Features
 
